@@ -1,0 +1,5 @@
+streamlit==1.52.2
+requests>=2.32,<3
+numpy>=1.26,<2.4
+tensorflow-cpu==2.20.0; platform_system == "Linux" and platform_machine == "x86_64"
+tensorflow==2.20.0; platform_system != "Linux" or platform_machine != "x86_64"

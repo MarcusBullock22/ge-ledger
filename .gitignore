@@ -1,0 +1,5 @@
+__pycache__/
+*.sqlite3*
+.venv/
+.streamlit/secrets.toml
+.ruff_cache/
