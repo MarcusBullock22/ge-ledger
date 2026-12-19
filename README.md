@@ -1,5 +1,7 @@
 # GE Ledger · RuneScape Item Mercher
 
+[Open the Streamlit app](https://ge-ledger.streamlit.app/)
+
 Search for an Old School RuneScape item, choose the quantity and target margin, then press **Analyze**. The app compares a one-interval LSTM forecast with a recent high-side average and shows the estimated profit or loss after Grand Exchange tax.
 
 ## Run locally
