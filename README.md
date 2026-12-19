@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run Main.py
 ```
 
-For an existing Streamlit deployment, keep the entry point at `Main.py`. Commit the entire folder together, including the stylesheet and requirements. Use Python 3.12 for the tested TensorFlow build. No API keys are needed.
+The TensorFlow build uses Python 3.12. The public data source requires no API key.
 
 ## How requests work
 
@@ -30,11 +30,9 @@ Typing, changing a margin, or changing quantity does not start a price download.
 
 SQLite stores snapshots in `~/.cache/mercher/wiki.sqlite3` by default. Sessions sharing that file reuse the same results. A short database lease coalesces simultaneous misses. A process-wide gate spaces cold requests, pauses on HTTP 429, and saves the last successful response when a refresh fails. The UI labels stale results and shows the last traded bucket and retrieval time in UTC. Requests that fail have a 15-minute minimum cooldown.
 
-### Storage and refresh options
+### Cache settings
 
-- Set `MERCH_DB` to a writable path on a persistent local volume to keep the cache across host replacements. A temporary host can lose the database during a reboot or redeploy. Separate replicas with separate disks have independent caches.
-- Set `MERCH_PRICE_HOURS=6` for six-hour snapshots or `168` for weekly snapshots. Restart the app after changing environment variables. One hour is the minimum and the default. Weekly prices are usually too old for a short-term forecast.
-- The seven-day history window is independent of the refresh schedule. The chart uses the interval returned by the API. An idle app sends no scheduled requests.
+`MERCH_DB` overrides the SQLite path. `MERCH_PRICE_HOURS` controls snapshot lifetime, with a minimum of one hour. A weekly setting of 168 hours can leave short-term forecasts stale. The seven-day history window is independent of this setting.
 
 ## Interpreting a forecast
 
@@ -44,7 +42,7 @@ The displayed cost assumes entry at the last high-side average. It is not a live
 
 See [GE tax rules](https://oldschool.runescape.wiki/w/Grand_Exchange) and [tax-exempt items](https://oldschool.runescape.wiki/w/Category:Items_exempt_from_Grand_Exchange_tax). Review the exemption names in trading.py when the game changes.
 
-## Maintenance
+## Code map
 
 | File | Responsibility |
 | --- | --- |
@@ -54,5 +52,3 @@ See [GE tax rules](https://oldschool.runescape.wiki/w/Grand_Exchange) and [tax-e
 | trading.py | GP formatting, tax, return and profit math |
 | views.py and style.css | Header, icons, chart, result layout and responsive theme |
 | test_mercher.py | Offline regression tests with mocked market data |
-
-Run `python -m unittest discover -s . -v` from the repository root. Keep the Streamlit version pinned until the responsive styles have been checked against changes in widget markup.
