@@ -7,7 +7,7 @@ from html import escape
 
 import streamlit as st
 
-from trading import gp, trade
+from ledger.trading import gp, trade
 
 
 def show(html):

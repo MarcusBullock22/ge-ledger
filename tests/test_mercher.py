@@ -9,8 +9,8 @@ from unittest.mock import Mock, patch
 
 from streamlit.testing.v1 import AppTest
 
-import market
-from trading import gp, trade
+from ledger import market
+from ledger.trading import gp, trade
 
 
 class MarketTests(unittest.TestCase):
@@ -43,7 +43,7 @@ class MarketTests(unittest.TestCase):
             (7202, b"second", True),
             (7203, b"second", True),
         ]:
-            with patch("market.time.time", return_value=100000 + when):
+            with patch("ledger.market.time.time", return_value=100000 + when):
                 value, _, outdated = market.cached("item", 3600, load)
             self.assertEqual((value, outdated), (expected, stale))
         self.assertEqual(load.call_count, 3)
@@ -55,7 +55,7 @@ class MarketTests(unittest.TestCase):
         )
         with (
             patch.object(market, "_next_call", 0),
-            patch("market.requests.get", return_value=response) as req,
+            patch("ledger.market.requests.get", return_value=response) as req,
         ):
             for key in [1, 2]:
                 with self.assertRaises(market.Unavailable):
@@ -65,7 +65,7 @@ class MarketTests(unittest.TestCase):
     def test_future_window_and_training_scale(self):
         import json
 
-        from forecast import prepare
+        from ledger.forecast import prepare
 
         rows = [
             {"timestamp": i * 3600, "avgHighPrice": 100 + i, "highPriceVolume": 100}
@@ -105,14 +105,14 @@ class MarketTests(unittest.TestCase):
             "baseline": 3,
         }
         with (
-            patch("market.get") as get,
-            patch("forecast.analyze", return_value=result) as fit,
+            patch("ledger.market.get") as get,
+            patch("ledger.forecast.analyze", return_value=result) as fit,
         ):
             get.return_value.json.side_effect = [
                 data,
                 {"itemId": 1, "timestep": 3600, "data": result["rows"]},
             ]
-            app = AppTest.from_file(str(Path(__file__).with_name("Main.py"))).run()
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "Main.py")).run()
             self.assertFalse(app.exception)
             self.assertIsNone(app.selectbox[0].value)
             self.assertTrue(app.button[0].disabled)

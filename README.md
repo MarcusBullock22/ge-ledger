@@ -47,8 +47,8 @@ See [GE tax rules](https://oldschool.runescape.wiki/w/Grand_Exchange) and [tax-e
 | File | Responsibility |
 | --- | --- |
 | Main.py | Search, session state, Analyze button and result cache |
-| market.py | Wiki client, request throttling, SQLite storage and failure handling |
-| forecast.py | Feature preparation, LSTM training and evaluation |
-| trading.py | GP formatting, tax, return and profit math |
-| views.py and style.css | Header, icons, chart, result layout and responsive theme |
-| test_mercher.py | Offline regression tests with mocked market data |
+| ledger/market.py | Wiki client, request throttling, SQLite storage and failure handling |
+| ledger/forecast.py | Feature preparation, LSTM training and evaluation |
+| ledger/trading.py | GP formatting, tax, return and profit math |
+| ledger/views.py and assets/style.css | Header, icons, chart, result layout and responsive theme |
+| tests/test_mercher.py | Offline regression tests with mocked market data |

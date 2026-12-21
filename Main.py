@@ -5,10 +5,7 @@ import time
 from pathlib import Path
 
 import streamlit as st
-
-import forecast
-import market
-import views
+from ledger import forecast, market, views
 
 os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "1")
 os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
@@ -31,7 +28,7 @@ def items():
 
 
 def main():
-    st.html(Path(__file__).with_name("style.css"))
+    st.html(Path(__file__).parent / "assets" / "style.css")
     views.header()
     try:
         lookup, names, stale = items()
